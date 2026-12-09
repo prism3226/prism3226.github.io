@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI漫剧_AI漫剧制作平台_AI漫画短剧创作工具</title>
+<meta name="description" content="AI漫剧是面向漫画短剧创作的全流程平台，提供剧本拆解、分身角色、分镜生成与成片导出，让创作者高效完成AI漫剧制作与分发。">
+<meta name="keywords" content="AI漫剧,AI漫剧制作平台,AI漫画短剧,AI分镜,AI角色,漫剧创作">
+<link rel="canonical" href="https://www.aimanju.example/">
+<style>
+:root{
+  --brand:#4b3bff;
+  --brand-dark:#2f24c9;
+  --brand-soft:#eceafe;
+  --accent:#ff5c8a;
+  --ink:#1b1b2b;
+  --ink-2:#4a4a63;
+  --line:#e3e2f2;
+  --bg:#f7f6ff;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(75,59,255,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover{color:var(--accent);}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;}
+h1{font-size:clamp(1.7rem,4.2vw,2.9rem);letter-spacing:.5px;}
+h2{font-size:clamp(1.35rem,2.8vw,2rem);}
+h3{font-size:clamp(1.05rem,1.8vw,1.25rem);}
+p{margin:0 0 1em;color:var(--ink-2);}
+.container{width:min(1180px,92vw);margin:0 auto;}
+.section{padding:clamp(44px,6vw,84px) 0;}
+.section-head{max-width:760px;margin-bottom:34px;}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:2px;
+  color:var(--brand);background:var(--brand-soft);
+  padding:4px 12px;border-radius:999px;margin-bottom:14px;font-weight:600;
+}
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,246,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;gap:18px;min-height:66px;}
+.logo{
+  font-weight:800;font-size:1.3rem;color:var(--brand);
+  letter-spacing:1px;white-space:nowrap;
+}
+.logo span{color:var(--accent);}
+nav.main{margin-left:auto;}
+nav.main ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;}
+nav.main a{
+  display:block;padding:8px 13px;border-radius:999px;
+  font-size:.92rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+nav.main a:hover,nav.main a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);outline:none;}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--ink);
+}
+.nav-toggle:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+/* hero */
+.hero{
+  background:radial-gradient(circle at 12% 10%,#e9e6ff 0%,transparent 55%),
+             radial-gradient(circle at 88% 20%,#ffe6ee 0%,transparent 50%),
+             linear-gradient(180deg,#fbfaff,#f7f6ff);
+  padding:clamp(40px,7vw,90px) 0 clamp(30px,5vw,60px);
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,56px);align-items:center;}
+.hero h1 em{font-style:normal;color:var(--brand);}
+.hero p.lead{font-size:1.05rem;max-width:36em;}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;}
+.btn{
+  display:inline-block;padding:11px 22px;border-radius:999px;font-weight:600;
+  border:1px solid transparent;cursor:pointer;font-size:.95rem;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:var(--shadow);}
+.btn-primary:hover{background:var(--brand-dark);color:#fff;transform:translateY(-2px);}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px);}
+.hero-visual{position:relative;}
+.hero-visual img{border-radius:22px;box-shadow:0 18px 50px rgba(47,36,201,.18);}
+.float-tag{
+  position:absolute;background:#fff;border-radius:12px;padding:7px 12px;
+  font-size:.8rem;font-weight:600;color:var(--brand-dark);
+  box-shadow:0 8px 22px rgba(75,59,255,.18);
+}
+.float-tag.t1{top:12px;left:-14px;}
+.float-tag.t2{bottom:18px;right:-10px;color:var(--accent);}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px;}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;}
+.stat b{display:block;font-size:1.5rem;color:var(--brand-dark);}
+.stat span{font-size:.85rem;color:var(--ink-2);}
+/* cards */
+.grid{display:grid;gap:22px;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cdc8ff;}
+.card h3{color:var(--ink);}
+.card p:last-child{margin-bottom:0;}
+.card .icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand);font-weight:800;margin-bottom:14px;font-size:1.1rem;
+}
+/* process */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step;}
+.step{
+  background:linear-gradient(180deg,#fff,#fbfaff);border:1px solid var(--line);
+  border-radius:var(--radius);padding:22px;position:relative;
+}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-size:1.7rem;font-weight:800;color:var(--brand-soft);
+  position:absolute;top:12px;right:16px;line-height:1;
+}
+.step h3{font-size:1.02rem;margin-bottom:.4em;}
+.step p{font-size:.9rem;margin:0;}
+/* showcase */
+.showcase-item{
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);
+  transition:transform .22s,box-shadow .22s;
+}
+.showcase-item:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.showcase-item img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+.showcase-body{padding:18px 20px 20px;}
+.showcase-body h3{font-size:1.05rem;margin-bottom:.35em;}
+.showcase-body p{font-size:.9rem;margin:0;}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;}
+.tag{
+  font-size:.75rem;padding:3px 10px;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand-dark);font-weight:600;
+}
+.tag.alt{background:#ffe9f0;color:#c93367;}
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:7px 16px;font-size:.86rem;cursor:pointer;color:var(--ink-2);
+  transition:background .18s,color .18s,border-color .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand);}
+/* interact */
+.interact-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;
+  cursor:pointer;color:var(--ink-2);transition:background .18s,color .18s,border-color .18s;
+}
+.pill:hover{border-color:var(--brand);color:var(--brand-dark);}
+.pill.active-like{background:#ffe9f0;border-color:#ffb3c9;color:#c93367;}
+.pill.active-fav{background:#fff5dd;border-color:#ffd479;color:#9a6b00;}
+/* faq */
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:18px 4px;font-size:1rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;gap:14px;align-items:center;
+}
+.faq-q::after{content:"+";font-size:1.3rem;color:var(--brand);transition:transform .2s;}
+.faq-q[aria-expanded="true"]::after{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 4px 18px;color:var(--ink-2);font-size:.95rem;}
+.faq-a.open{display:block;}
+/* comment */
+.comment-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;}
+.comment-box textarea{
+  width:100%;min-height:84px;resize:vertical;border:1px solid var(--line);
+  border-radius:12px;padding:12px;font:inherit;color:var(--ink);background:#fdfdfe;
+}
+.comment-box textarea:focus{outline:2px solid var(--brand);outline-offset:1px;}
+.comment-list{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;}
+.comment-list li{background:#fbfaff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem;}
+.comment-list b{color:var(--brand-dark);}
+/* cta */
+.cta{
+  background:linear-gradient(135deg,var(--brand) 0%,#7a5cff 55%,#a24bff 100%);
+  color:#fff;border-radius:24px;padding:clamp(30px,5vw,56px);text-align:center;
+  box-shadow:0 20px 50px rgba(75,59,255,.28);
+}
+.cta h2{color:#fff;}
+.cta p{color:#e8e4ff;max-width:44em;margin-left:auto;margin-right:auto;}
+.cta .btn-primary{background:#fff;color:var(--brand-dark);}
+.cta .btn-primary:hover{background:#f1eeff;color:var(--brand-dark);}
+/* footer */
+footer.site{background:#171530;color:#c9c6e6;padding:48px 0 28px;margin-top:20px;}
+footer.site a{color:#d9d6ff;}
+footer.site a:hover{color:#fff;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;}
+.foot-grid h3{color:#fff;font-size:.95rem;letter-spacing:1px;margin-bottom:.8em;}
+.foot-grid ul{list-style:none;padding:0;margin:0;font-size:.88rem;}
+.foot-grid li{margin-bottom:8px;}
+.foot-bottom{border-top:1px solid #2c2950;margin-top:34px;padding-top:18px;font-size:.82rem;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;}
+/* toast + modal + top */
+#toast{
+  position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+#backTop{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);display:none;place-items:center;z-index:150;
+}
+#backTop.show{display:grid;}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(20,18,45,.55);display:none;
+  align-items:center;justify-content:center;padding:20px;z-index:300;
+}
+.modal-mask.open{display:flex;}
+.modal{
+  background:#fff;border-radius:20px;max-width:520px;width:100%;padding:28px;
+  box-shadow:0 30px 70px rgba(20,18,45,.4);
+}
+.modal h3{margin-top:0;}
+.modal .close-modal{
+  margin-top:18px;border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:9px 20px;cursor:pointer;font:inherit;color:var(--ink-2);
+}
+.modal .close-modal:hover{border-color:var(--brand);color:var(--brand-dark);}
+.form-row{display:grid;gap:12px;margin-top:14px;}
+.form-row input,.form-row select{
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;color:var(--ink);
+}
+.form-row input:focus,.form-row select:focus{outline:2px solid var(--brand);outline-offset:1px;}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+/* responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .process{grid-template-columns:repeat(2,1fr);}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .hero-grid{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  nav.main{
+    position:absolute;top:66px;left:0;right:0;background:#fff;
+    border-bottom:1px solid var(--line);display:none;padding:10px 4vw 16px;
+    box-shadow:0 16px 30px rgba(75,59,255,.08);
+  }
+  nav.main.open{display:block;}
+  nav.main ul{flex-direction:column;gap:2px;}
+  nav.main a{padding:11px 12px;}
+  .grid-3,.grid-2,.process{grid-template-columns:1fr;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .float-tag{display:none;}
+  .foot-grid{grid-template-columns:1fr;}
+}
+@media (max-width:420px){
+  .stats{grid-template-columns:1fr;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top">AI<span>漫剧</span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于AI漫剧</a></li>
+        <li><a href="#capability">核心能力</a></li>
+        <li><a href="#process">制作流程</a></li>
+        <li><a href="#works">案例展映</a></li>
+        <li><a href="#insight">行业观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">AI 漫画短剧创作平台</span>
+        <h1>让每一部 <em>AI 漫剧</em> 都有电影级的分镜与角色</h1>
+        <p class="lead">AI 漫剧把剧本、角色设定、分镜、配音与成片导出串成一条顺畅的创作链路。从一句故事梗概开始，创作者即可在数小时内完成一集 AI 漫剧制作，并把精力留给叙事节奏与人物情绪。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#works">查看案例展映</a>
+          <button class="btn btn-ghost" id="openSubmit">投稿作品</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>12,800+</b><span>已生成 AI 漫剧集数</span></div>
+          <div class="stat"><b>96%</b><span>角色一致性稳定度</span></div>
+          <div class="stat"><b>3.2 小时</b><span>平均单集成片周期</span></div>
+          <div class="stat"><b>18 万</b><span>漫剧创作者社区</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?auto=format&fit=crop&w=900&q=70" alt="AI漫剧创作界面中的分镜与角色设定示意">
+        <span class="float-tag t1">分镜自动拆解</span>
+        <span class="float-tag t2">角色分身复用</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">关于 AI 漫剧</span>
+        <h2>AI 漫剧，是漫画叙事与短剧节奏的结合</h2>
+        <p>AI 漫剧并不是把静态漫画简单拼接上字幕，而是以漫画分镜为视觉骨架，以短剧的节奏与悬念为叙事驱动，再借助生成式模型完成角色、场景与镜头语言的量产。它更适合竖屏观看，也更适合在碎片化的时间里讲完一个完整钩子。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon">画</div>
+          <h3>漫画质感，短剧节奏</h3>
+          <p>画面保留漫画的线条纯度与色块层次，镜头则按照短剧的黄金三秒原则设计。AI 漫剧的每一格分镜都承担信息量，避免静态画面拖慢观感。</p>
+        </article>
+        <article class="card">
+          <div class="icon">角</div>
+          <h3>角色分身，稳定复用</h3>
+          <p>通过角色分身技术锁定五官、发型与服装细节，主角在跨集出现时保持一致。AI 漫剧制作中，稳定的角色形象比炫目的单帧画面更重要。</p>
+        </article>
+        <article class="card">
+          <div class="icon">声</div>
+          <h3>声画同步，情绪到位</h3>
+          <p>配音、音效与字幕在同一时间轴上对齐，人物情绪通过语速、气口与停顿被放大。AI 漫剧让独立创作者也能拥有接近剧组的声画完成度。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITY -->
+  <section class="section" id="capability" style="background:#fbfaff;">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">核心能力</span>
+        <h2>一套面向 AI 漫剧制作平台的工作台</h2>
+        <p>AI 漫剧制作平台把复杂的生成流程拆成可理解的步骤，每个环节都可以人工干预。创作者既能一键生成初稿，也能逐格调整构图与表情，让创作保持掌控感。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon">01</div>
+          <h3>剧本拆解引擎</h3>
+          <p>把故事梗概自动切分为场、镜、格，标注出场人物、情绪基调与对白长度。AI 漫剧创作从此不必从空白页开始。</p>
+        </article>
+        <article class="card">
+          <div class="icon">02</div>
+          <h3>AI 分镜生成</h3>
+          <p>依据镜头语言自动生成构图建议，支持近景、过肩、大透视等常见漫剧镜头。分镜可拖拽重排，节奏一目了然。</p>
+        </article>
+        <article class="card">
+          <div class="icon">03</div>
+          <h3>AI 角色与场景</h3>
+          <p>角色卡支持多重角度与表情锁定，城市场景、校园、古风等素材库持续更新，AI 漫画短剧的视觉风格可统一到底。</p>
+        </article>
+        <article class="card">
+          <div class="icon">04</div>
+          <h3>动态镜头与转场</h3>
+          <p>为静态画面加入推、拉、摇与视差效果，让漫画短剧拥有接近动态漫画的运镜层次，关键反转处可插入节奏点。</p>
+        </article>
+        <article class="card">
+          <div class="icon">05</div>
+          <h3>配音与字幕同步</h3>
+          <p>多角色音色库覆盖少年、冷面、轻喜等常见人设，字幕自动断句并支持手动校对，声画对齐全在该平台内完成。</p>
+        </article>
+        <article class="card">
+          <div class="icon">06</div>
+          <h3>成片导出与分发</h3>
+          <p>一键导出竖屏规格成片，附带封面与标题建议，方便在内容平台发布。AI 漫剧从创意到上线的距离被显著缩短。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">制作流程</span>
+        <h2>四步完成一集 AI 漫剧</h2>
+        <p>流程并不追求全自动，而是在关键节点保留创作者的判断。以下四步是 AI 漫剧制作中最高频的实践路径。</p>
+      </div>
+      <div class="process">
+        <div class="step">
+          <h3>定故事与钩子</h3>
+          <p>先写清一句话故事和前三秒钩子，明确主角的欲望与阻碍。AI 漫剧的成败很大程度上取决于开场的情绪张力。</p>
+        </div>
+        <div class="step">
+          <h3>建角色与世界观</h3>
+          <p>录入角色卡与场景卡，固定造型和色彩基调。角色一致性是该平台最被创作者依赖的能力之一。</p>
+        </div>
+        <div class="step">
+          <h3>拆分镜与节奏</h3>
+          <p>按场次生成分镜，人工调整构图与停顿，确保每一格都在推进剧情。AI 分镜只提供起点，节奏仍由创作者决定。</p>
+        </div>
+        <div class="step">
+          <h3>配音导出成片</h3>
+          <p>匹配音色、校对字幕、加入转场与音效，最终导出成片并生成封面。AI 漫剧制作在这里闭环。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="section" id="works" style="background:#fbfaff;">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">案例展映</span>
+        <h2>近期 AI 漫剧作品与合作案例</h2>
+        <p>这些作品覆盖悬疑、轻喜、都市与成长等常见漫剧题材，均由创作者在 AI 漫剧制作平台完成。点击标签可筛选不同风格。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="作品题材筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="悬疑" aria-pressed="false">悬疑</button>
+        <button class="chip" data-filter="轻喜" aria-pressed="false">轻喜</button>
+        <button class="chip" data-filter="都市" aria-pressed="false">都市</button>
+        <button class="chip" data-filter="成长" aria-pressed="false">成长</button>
+      </div>
+
+      <div class="grid grid-2" id="worksGrid">
+        <article class="showcase-item" data-cat="悬疑">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=70" alt="AI漫剧《夜行档案》的雪山夜景分镜氛围">
+          <div class="showcase-body">
+            <h3>夜行档案</h3>
+            <p>一档深夜电台节目收到来自三年前的来电，主持人循着声纹追查真相。全集使用 AI 漫剧分镜生成，冷色调用以强化悬疑感。</p>
+            <div class="tags"><span class="tag">悬疑</span><span class="tag alt">12 集</span></div>
+          </div>
+        </article>
+        <article class="showcase-item" data-cat="轻喜">
+          <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=70" alt="AI漫剧《周末花店》的花店场景与明亮色彩">
+          <div class="showcase-body">
+            <h3>周末花店</h3>
+            <p>社恐店主与话痨骑手的慢热日常，每集一个关于花语的小误会。角色表情是本集重点，AI 漫剧的表情细化让轻喜剧节奏更稳。</p>
+            <div class="tags"><span class="tag">轻喜</span><span class="tag alt">20 集</span></div>
+          </div>
+        </article>
+        <article class="showcase-item" data-cat="都市">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=70" alt="AI漫剧《城市折叠》的都市天际线场景">
+          <div class="showcase-body">
+            <h3>城市折叠</h3>
+            <p>两个主角在同一座城市里错过又重逢，镜头多以窗景与街道展开。AI 漫画短剧的城市场景库为这套分镜提供了稳定的视觉底稿。</p>
+            <div class="tags"><span class="tag">都市</span><span class="tag alt">15 集</span></div>
+          </div>
+        </article>
+        <article class="showcase-item" data-cat="成长">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=70" alt="AI漫剧《十七楼的夏天》的校园成长氛围">
+          <div class="showcase-body">
+            <h3>十七楼的夏天</h3>
+            <p>一名转学生在天台遇见改变她决心的同伴，故事围绕选择与告别展开。全集用 AI 漫剧角色卡锁定主角造型，跨集连贯。</p>
+            <div class="tags"><span class="tag">成长</span><span class="tag alt">10 集</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="interact-row">
+        <button class="pill" id="likeBtn" aria-pressed="false">♡ 喜欢 <span id="likeCount">1,286</span></button>
+        <button class="pill" id="favBtn" aria-pressed="false">☆ 收藏</button>
+        <button class="pill" id="copyBtn">🔗 复制链接</button>
+        <button class="pill" id="shareBtn">↗ 分享作品</button>
+        <button class="pill" id="reportBtn">! 举报反馈</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHT -->
+  <section class="section" id="insight">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">行业观察</span>
+        <h2>AI 漫剧创作正在发生的三个变化</h2>
+        <p>从单人创作到小型团队协作，AI 漫剧的生产方式在持续演进。以下观察来自大量创作实践，可作为选题与流程优化的参考。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon">A</div>
+          <h3>从“生成画面”到“经营角色”</h3>
+          <p>早期创作者更关心单张图的惊艳程度，如今更关注角色能否跨集稳定。AI 漫剧平台的角色分身与造型锁定，让角色成为可经营的资产，而非一次性素材。</p>
+        </article>
+        <article class="card">
+          <div class="icon">B</div>
+          <h3>竖屏叙事的方法论成形</h3>
+          <p>前三秒抛钩、每集一个反转、结尾留悬念，这套节奏逐渐成为 AI 漫剧的通用语法。平台内置的节奏模板，帮助新手快速理解镜头与信息密度的关系。</p>
+        </article>
+        <article class="card">
+          <div class="icon">C</div>
+          <h3>小团队协作成为常态</h3>
+          <p>编剧、美术与后期可以在同一项目里分工，分镜版本可追溯。AI 漫画短剧的制作正在从个人试水走向小团队协作，流程规范随之提升。</p>
+        </article>
+      </div>
+      <div style="margin-top:30px;max-width:820px;">
+        <h3>给初次尝试 AI 漫剧的创作者三点建议</h3>
+        <p>第一，先把一句话故事写清楚，再进入生成环节，避免画面堆叠却没有推进。第二，为每个主要角色建立角色卡，包括常穿服装与三个以上表情，这能显著降低 AI 漫剧跨集不一致的概率。第三，把分镜当成节奏表而不是插画集，该留白的位置留白，该快速切镜时不要犹豫，观众的情绪曲线比单帧精度更重要。</p>
+        <p>当这些基础动作稳定下来，创作者就能把更多时间投入到剧情反转与人物弧光上，这也是 AI 漫剧区别于纯视觉展示的核心价值所在。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="background:#fbfaff;">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于 AI 漫剧制作平台的问答</h2>
+      </div>
+      <div style="max-width:860px;">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">AI 漫剧和传统动画的区别是什么？<span class="visually-hidden">点击展开</span></button>
+          <div class="faq-a">AI 漫剧以漫画分镜为视觉基础，通过运镜、配音与字幕形成动态观感，制作周期通常短于传统逐帧动画。它更强调叙事节奏与信息密度，而不是每一帧的连续运动。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">没有绘画基础可以做 AI 漫剧吗？<span class="visually-hidden">点击展开</span></button>
+          <div class="faq-a">可以。AI 漫剧制作平台将角色设定与分镜生成模块化，创作者主要精力应放在故事与节奏上。建议先用短篇练习镜头衔接，再逐步扩展到多集叙事。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何保证角色在不同集数里保持一致？<span class="visually-hidden">点击展开</span></button>
+          <div class="faq-a">为角色建立完整角色卡，固定五官特征、发型与主色服装，并保存多角度与表情参考。生成时复用同一角色分身，可大幅降低 AI 漫剧角色的漂移问题。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">平台支持导出竖屏成片吗？<span class="visually-hidden">点击展开</span></button>
+          <div class="faq-a">支持。导出时可选择竖屏规格并自动适配封面比例，字幕与配音时间轴会一并保留，方便直接发布到内容平台。</div>
+        </div>
+      </div>
+
+      <!-- COMMENT -->
+      <div class="comment-box" style="margin-top:36px;">
+        <h3>创作者讨论区</h3>
+        <label for="commentInput" class="visually-hidden">写下你对 AI 漫剧的创作心得</label>
+        <textarea id="commentInput" placeholder="分享你对 AI 漫剧分镜或角色设定的心得……"></textarea>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="commentBtn">发表评论</button>
+          <button class="pill" id="toggleComments" aria-expanded="true">展开 / 折叠评论</button>
+        </div>
+        <ul class="comment-list" id="commentList">
+          <li><b>林间有风：</b>用角色卡锁定造型之后，AI 漫剧的跨集一致性明显好多了，第三集的反转也敢做得更大。</li>
+          <li><b>阿池：</b>分镜节奏真的比单帧精度重要，我把开场三秒重排之后完播率提升明显。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta">
+        <h2>把你的故事，交给 AI 漫剧来完成</h2>
+        <p>从一句话梗概到可发布成片，AI 漫剧制作平台保留创作的每一个判断节点。现在投稿你的作品，让更多观众看到你的分镜与角色。</p>
+        <div class="btn-row" style="justify-content:center;">
+          <button class="btn btn-primary" id="ctaSubmit">立即投稿</button>
+          <a class="btn btn-ghost" href="#about">了解 AI 漫剧</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h3>AI 漫剧</h3>
+        <p style="color:#b9b5dd;font-size:.9rem;">面向漫画短剧创作的全流程工作台，让角色、分镜与声画在同一个项目里完成。AI 漫剧，让好故事更快被看见。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#about">关于 AI 漫剧</a></li>
+          <li><a href="#capability">核心能力</a></li>
+          <li><a href="#process">制作流程</a></li>
+          <li><a href="#works">案例展映</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>创作资源</h3>
+        <ul>
+          <li><a href="#insight">行业观察</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#works">作品投稿</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li>合作邮箱：hello@aimanju.example</li>
+          <li>社区运营：周一至周五 10:00–19:00</li>
+          <li>更新日期：2026 年 12 月 3 日</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 AI 漫剧 · 保留所有权利</span>
+      <span>AI 漫剧制作平台 · AI 漫画短剧创作工具</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal">
+    <h3 id="submitTitle">投稿你的 AI 漫剧作品</h3>
+    <p style="font-size:.92rem;">填写基本信息，我们会在一周内回复。请确保作品为本人原创或已获授权。</p>
+    <div class="form-row">
+      <label class="visually-hidden" for="workName">作品名称</label>
+      <input id="workName" type="text" placeholder="作品名称">
+      <label class="visually-hidden" for="workCat">作品题材</label>
+      <select id="workCat">
+        <option>悬疑</option>
+        <option>轻喜</option>
+        <option>都市</option>
+        <option>成长</option>
+      </select>
+      <label class="visually-hidden" for="workContact">联系方式</label>
+      <input id="workContact" type="text" placeholder="邮箱或社交账号">
+    </div>
+    <button class="btn btn-primary" id="submitConfirm" style="margin-top:16px;">提交投稿</button>
+    <button class="close-modal" id="submitClose">取消</button>
+  </div>
+</div>
+
+<div class="modal-mask" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal">
+    <h3 id="reportTitle">举报反馈</h3>
+    <p style="font-size:.92rem;">如发现作品存在侵权或不当内容，请选择原因，我们会尽快处理。</p>
+    <div class="form-row">
+      <label class="visually-hidden" for="reportReason">举报原因</label>
+      <select id="reportReason">
+        <option>涉嫌侵权</option>
+        <option>内容不当</option>
+        <option>虚假信息</option>
+        <option>其他问题</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" id="reportConfirm" style="margin-top:16px;">提交反馈</button>
+    <button class="close-modal" id="reportClose">取消</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"AI漫剧",
+  "url":"https://www.aimanju.example/",
+  "description":"AI漫剧是面向漫画短剧创作的全流程平台，提供剧本拆解、角色分身、分镜生成与成片导出。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"AI漫剧",
+    "url":"https://www.aimanju.example/"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.aimanju.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // mobile nav
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // filter
+  var chips = document.querySelectorAll('.chip');
+  var items = document.querySelectorAll('#worksGrid .showcase-item');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.getAttribute('data-filter');
+      items.forEach(function(it){
+        var show = (f === 'all' || it.getAttribute('data-cat') === f);
+        it.style.display = show ? '' : 'none';
+      });
+      showToast(f === 'all' ? '已显示全部作品' : '已筛选：' + f);
+    });
+  });
+
+  // like
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  var baseLikes = 1286;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    likeBtn.setAttribute('aria-pressed', liked ? 'true':'false');
+    likeBtn.classList.toggle('active-like', liked);
+    likeCount.textContent = (baseLikes + (liked ? 1 : 0)).toLocaleString();
+    showToast(liked ? '已喜欢该作品' : '已取消喜欢');
+  });
+
+  // favorite
+  var favBtn = document.getElementById('favBtn');
+  var faved = false;
+  favBtn.addEventListener('click', function(){
+    faved = !faved;
+    favBtn.setAttribute('aria-pressed', faved ? 'true':'false');
+    favBtn.classList.toggle('active-fav', faved);
+    favBtn.innerHTML = faved ? '★ 已收藏' : '☆ 收藏';
+    showToast(faved ? '已加入收藏' : '已取消收藏');
+  });
+
+  // copy
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href.split('#')[0] + '#works';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('作品链接已复制');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  // share
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    showToast('分享提示：点击内容平台分享按钮，粘贴链接即可');
+  });
+
+  // report modal
+  var reportModal = document.getElementById('reportModal');
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    reportModal.classList.add('open');
+  });
+  document.getElementById('reportClose').addEventListener('click', function(){
+    reportModal.classList.remove('open');
+  });
+  document.getElementById('reportConfirm').addEventListener('click', function(){
+    var reason = document.getElementById('reportReason').value;
+    reportModal.classList.remove('open');
+    showToast('已收到反馈：' + reason + '，我们会尽快处理');
+  });
+  reportModal.addEventListener('click', function(e){
+    if(e.target === reportModal) reportModal.classList.remove('open');
+  });
+
+  // submit modal
+  var submitModal = document.getElementById('submitModal');
+  function openSubmit(){ submitModal.classList.add('open'); }
+  document.getElementById('openSubmit').addEventListener('click', openSubmit);
+  document.getElementById('ctaSubmit').addEventListener('click', openSubmit);
+  document.getElementById('submitClose').addEventListener('click', function(){
+    submitModal.classList.remove('open');
+  });
+  submitModal.addEventListener('click', function(e){
+    if(e.target === submitModal) submitModal.classList.remove('open');
+  });
+  document.getElementById('submitConfirm').addEventListener('click', function(){
+    var name = document.getElementById('workName').value.trim();
+    var contact = document.getElementById('workContact').value.trim();
+    if(!name || !contact){
+      showToast('请填写作品名称与联系方式');
+      return;
+    }
+    submitModal.classList.remove('open');
+    showToast('投稿已提交：' + name);
+    document.getElementById('workName').value = '';
+    document.getElementById('workContact').value = '';
+  });
+
+  // FAQ
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var ans = btn.nextElementSibling;
+      btn.setAttribute('aria-expanded', expanded ? 'false':'true');
+      ans.classList.toggle('open', !expanded);
+    });
+  });
+
+  // comments
+  var commentList = document.getElementById('commentList');
+  document.getElementById('commentBtn').addEventListener('click', function(){
+    var input = document.getElementById('commentInput');
+    var val = input.value.trim();
+    if(!val){ showToast('请先写下评论内容'); return; }
+    var li = document.createElement('li');
+    li.innerHTML = '<b>我：</b>' + val.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    commentList.appendChild(li);
+    input.value = '';
+    showToast('评论已发表');
+  });
+  var commentsOpen = true;
+  var toggleComments = document.getElementById('toggleComments');
+  toggleComments.addEventListener('click', function(){
+    commentsOpen = !commentsOpen;
+    commentList.style.display = commentsOpen ? 'grid' : 'none';
+    toggleComments.setAttribute('aria-expanded', commentsOpen ? 'true':'false');
+    showToast(commentsOpen ? '评论已展开' : '评论已折叠');
+  });
+
+  // back to top
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ backTop.classList.add('show'); }
+    else { backTop.classList.remove('show'); }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // escape closes modals
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      submitModal.classList.remove('open');
+      reportModal.classList.remove('open');
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>怡院舂_社区共享厨房与节气食作_院落手作生活方式</title>
+<meta name="description" content="怡院舂是一个院落共享厨房品牌，专注节气食作、石臼舂米与社区餐桌。以院落手作方式，把米香、节令与邻里聚在一起，共建慢食生活。">
+<meta name="keywords" content="怡院舂,社区共享厨房,节气食作,石臼舂米,院落餐桌">
+<meta name="theme-color" content="#2f5d50">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f5d50;
+  --brand-deep:#1f3f37;
+  --brand-soft:#e5efe9;
+  --accent:#c98a3f;
+  --accent-soft:#f7ecdd;
+  --ink:#25302c;
+  --ink-2:#55635d;
+  --line:#dbe4df;
+  --bg:#f6f9f7;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(31,63,55,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.5vw,16.5px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.3;letter-spacing:.02em}
+h1{font-size:clamp(1.7rem,4.4vw,2.9rem);font-weight:700}
+h2{font-size:clamp(1.35rem,2.8vw,1.95rem);font-weight:700}
+h3{font-size:clamp(1.05rem,2vw,1.25rem);font-weight:600}
+p{color:var(--ink-2)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.btn{
+  display:inline-flex;align-items:center;gap:.4em;
+  padding:.72em 1.5em;border-radius:999px;border:1px solid transparent;
+  background:var(--brand);color:#fff;font-weight:600;font-size:.95rem;
+  cursor:pointer;transition:.25s;font-family:inherit;
+}
+.btn:hover{background:var(--brand-deep);text-decoration:none;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--brand);border-color:var(--brand)}
+.btn.ghost:hover{background:var(--brand-soft);color:var(--brand-deep)}
+.btn.accent{background:var(--accent);color:#fff}
+.btn.accent:hover{background:#b0762f}
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;background:rgba(246,249,247,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.25rem;color:var(--brand-deep);letter-spacing:.06em}
+.logo-mark{
+  width:36px;height:36px;border-radius:11px;
+  background:linear-gradient(140deg,var(--brand) 0%,#4a8271 55%,var(--accent) 130%);
+  display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:700;
+}
+.logo:hover{text-decoration:none}
+.nav-links{display:flex;align-items:center;gap:.35rem;list-style:none}
+.nav-links a{padding:.5em .85em;border-radius:999px;color:var(--ink);font-size:.94rem;font-weight:500}
+.nav-links a:hover,.nav-links a.active{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none}
+.nav-actions{display:flex;align-items:center;gap:.6rem}
+.burger{
+  display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;
+}
+.burger span{width:20px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:var(--card)}
+.mobile-menu ul{list-style:none;padding:.6rem 4vw 1rem}
+.mobile-menu a{display:block;padding:.8em .5em;border-bottom:1px dashed var(--line);color:var(--ink)}
+.mobile-menu.open{display:block}
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 420px at 88% -10%,rgba(201,138,63,.20),transparent 62%),
+    radial-gradient(800px 380px at -8% 110%,rgba(47,93,80,.18),transparent 60%),
+    linear-gradient(180deg,#f2f7f4,#f6f9f7);
+  padding:clamp(3rem,7vw,5.5rem) 0 clamp(2.6rem,6vw,4.5rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:.5em;background:var(--accent-soft);
+  color:#8a5a1f;font-size:.82rem;font-weight:600;padding:.4em 1em;border-radius:999px;
+  border:1px solid #eeddc3;
+}
+.hero h1{margin:.85rem 0 1rem;color:var(--brand-deep)}
+.hero h1 em{font-style:normal;color:var(--brand);position:relative}
+.hero h1 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:.06em;height:.28em;
+  background:rgba(201,138,63,.28);border-radius:4px;z-index:-1;
+}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.1rem);max-width:36em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.7rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.hero-stats b{display:block;font-size:1.5rem;color:var(--brand-deep);line-height:1.2}
+.hero-stats span{font-size:.85rem;color:var(--ink-2)}
+.hero-figure{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-figure img{aspect-ratio:4/3.4;object-fit:cover;transition:transform .8s ease}
+.hero-figure:hover img{transform:scale(1.04)}
+.hero-tag{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(31,63,55,.86);
+  color:#f2f7f4;font-size:.8rem;padding:.45em 1em;border-radius:999px;backdrop-filter:blur(4px);
+}
+/* sections */
+section{padding:clamp(2.8rem,6vw,4.6rem) 0}
+.sec-head{max-width:46em;margin-bottom:clamp(1.6rem,3.5vw,2.6rem)}
+.eyebrow{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase}
+.sec-head h2{margin:.4rem 0 .7rem;color:var(--brand-deep)}
+.alt{background:#fff;border-block:1px solid var(--line)}
+/* cards grid */
+.grid{display:grid;gap:clamp(1rem,2.2vw,1.6rem)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.4rem;transition:.28s;position:relative;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c6d9d0}
+.card .ico{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-deep);font-size:1.35rem;margin-bottom:.9rem;
+}
+.card h3{margin-bottom:.45rem;color:var(--brand-deep)}
+.card p{font-size:.94rem}
+.card .tag{
+  display:inline-block;margin-top:.9rem;font-size:.78rem;color:#8a5a1f;
+  background:var(--accent-soft);padding:.25em .8em;border-radius:999px;font-weight:600;
+}
+/* feature split */
+.split{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(1.6rem,4vw,3.2rem);align-items:center}
+.split.rev{grid-template-columns:1.05fr .95fr}
+.split.rev .split-media{order:2}
+.split-media img{border-radius:20px;box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover}
+.split-list{list-style:none;margin-top:1.2rem;display:grid;gap:.85rem}
+.split-list li{display:flex;gap:.75rem;align-items:flex-start;font-size:.96rem;color:var(--ink-2)}
+.split-list li::before{
+  content:"";flex:none;width:22px;height:22px;border-radius:7px;margin-top:.18em;
+  background:var(--brand-soft);
+  box-shadow:inset 0 0 0 2px var(--brand);
+  background-image:linear-gradient(var(--brand),var(--brand));
+  background-size:2px 9px,9px 2px;background-position:center;background-repeat:no-repeat;
+}
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  padding:.45em 1.1em;border-radius:999px;font-size:.88rem;cursor:pointer;
+  font-family:inherit;font-weight:500;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{display:flex;gap:.5rem;max-width:420px;margin-bottom:1.2rem}
+.search-box input{
+  flex:1;padding:.7em 1em;border:1px solid var(--line);border-radius:999px;
+  font-family:inherit;font-size:.92rem;background:var(--card);color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-soft)}
+.empty-note{color:var(--ink-2);font-size:.92rem;padding:1rem 0;display:none}
+/* menu / event cards */
+.event{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.28s;display:flex;flex-direction:column}
+.event:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.event img{aspect-ratio:16/10;object-fit:cover;transition:transform .7s}
+.event:hover img{transform:scale(1.05)}
+.event-body{padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.event-body h3{font-size:1.06rem;margin-bottom:.4rem;color:var(--brand-deep)}
+.event-body p{font-size:.9rem;flex:1}
+.event-meta{display:flex;justify-content:space-between;align-items:center;margin-top:.9rem;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.82rem;color:var(--ink-2)}
+/* quote */
+.quote{
+  background:linear-gradient(135deg,var(--brand-deep),var(--brand));
+  color:#eef5f1;border-radius:22px;padding:clamp(1.8rem,4vw,3rem);
+  position:relative;overflow:hidden;
+}
+.quote::after{
+  content:"舂";position:absolute;right:-.06em;bottom:-.4em;font-size:clamp(7rem,18vw,13rem);
+  color:rgba(255,255,255,.06);font-weight:800;line-height:1;
+}
+.quote p{color:#dcebe3;font-size:clamp(1.02rem,1.9vw,1.28rem);max-width:44em;position:relative;z-index:1}
+.quote cite{display:block;margin-top:1.2rem;color:#b8d4c7;font-style:normal;font-size:.9rem;position:relative;z-index:1}
+/* stats strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.strip div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem .8rem}
+.strip b{display:block;font-size:clamp(1.5rem,3.4vw,2rem);color:var(--brand);line-height:1.2}
+.strip span{font-size:.85rem;color:var(--ink-2)}
+/* faq */
+.faq{max-width:60em;margin-inline:auto}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden}
+.faq-item button{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;font-family:inherit;
+  padding:1.05rem 1.3rem;font-size:1rem;font-weight:600;color:var(--brand-deep);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-item button::after{content:"+";font-size:1.3rem;color:var(--accent);transition:.25s;line-height:1}
+.faq-item.open button::after{transform:rotate(45deg)}
+.faq-panel{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-panel p{padding:0 1.3rem 1.2rem;font-size:.94rem}
+/* like & save */
+.react-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.mini{
+  display:inline-flex;align-items:center;gap:.4em;border:1px solid var(--line);
+  background:var(--card);border-radius:999px;padding:.42em 1em;font-size:.85rem;
+  cursor:pointer;font-family:inherit;color:var(--ink-2);transition:.2s;
+}
+.mini:hover{border-color:var(--brand);color:var(--brand-deep)}
+.mini.on{background:var(--accent-soft);color:#8a5a1f;border-color:#eed8b8}
+.mini.on.like{background:var(--brand-soft);color:var(--brand-deep);border-color:#c8ded4}
+/* form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-grid .full{grid-column:1/-1}
+.form-grid label{display:block;font-size:.86rem;font-weight:600;margin-bottom:.35rem;color:var(--brand-deep)}
+.form-grid input,.form-grid textarea,.form-grid select{
+  width:100%;padding:.75em 1em;border:1px solid var(--line);border-radius:12px;
+  font-family:inherit;font-size:.94rem;background:var(--card);color:var(--ink);
+}
+.form-grid input:focus,.form-grid textarea:focus,.form-grid select:focus{
+  outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft);
+}
+.note{font-size:.82rem;color:var(--ink-2);margin-top:.7rem}
+/* footer */
+footer.site{background:var(--brand-deep);color:#cfe1d8;padding:clamp(2.4rem,5vw,3.6rem) 0 1.6rem;margin-top:2rem}
+footer.site h3{color:#fff;font-size:.98rem;margin-bottom:.9rem}
+footer.site p,footer.site a{color:#b9d0c6;font-size:.9rem}
+footer.site a:hover{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem}
+.foot-grid ul{list-style:none;display:grid;gap:.5rem}
+.foot-bottom{
+  margin-top:2.2rem;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.13);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;font-size:.82rem;color:#9dbbb0;
+}
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--brand-deep);color:#eef5f1;padding:.8em 1.5em;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:200;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* top btn */
+.top-btn{
+  position:fixed;right:clamp(1rem,3vw,2rem);bottom:clamp(1rem,3vw,2rem);
+  width:48px;height:48px;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);color:var(--brand-deep);font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:90;
+}
+.top-btn.show{opacity:1;pointer-events:auto}
+.top-btn:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+/* modal */
+.modal{
+  position:fixed;inset:0;background:rgba(21,38,33,.55);z-index:150;
+  display:none;place-items:center;padding:1.2rem;backdrop-filter:blur(3px);
+}
+.modal.open{display:grid}
+.modal-box{
+  background:var(--card);border-radius:20px;max-width:520px;width:100%;
+  padding:clamp(1.5rem,4vw,2.2rem);box-shadow:0 24px 60px rgba(0,0,0,.25);
+  max-height:86vh;overflow:auto;animation:pop .28s ease;
+}
+@keyframes pop{from{transform:translateY(14px);opacity:.4}to{transform:none;opacity:1}}
+.modal-box h3{color:var(--brand-deep);margin-bottom:.7rem}
+.modal-box p{font-size:.92rem;margin-bottom:.8rem}
+.modal-close{float:right;border:0;background:var(--brand-soft);color:var(--brand-deep);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem}
+@media(max-width:1024px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .hero-grid,.split,.split.rev{grid-template-columns:1fr}
+  .split.rev .split-media{order:0}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .nav-actions .btn{display:none}
+}
+@media(max-width:560px){
+  .g3,.g4,.g2,.form-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.1rem}
+  .hero-stats b{font-size:1.25rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="怡院舂首页">
+      <span class="logo-mark" aria-hidden="true">舂</span>怡院舂
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav-links">
+        <li><a href="#about">关于怡院舂</a></li>
+        <li><a href="#craft">舂米食作</a></li>
+        <li><a href="#program">节气食作</a></li>
+        <li><a href="#space">院落空间</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a href="#join" class="btn">预约探院</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="mobileMenu" aria-label="展开导航菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about">关于怡院舂</a></li>
+      <li><a href="#craft">舂米食作</a></li>
+      <li><a href="#program">节气食作</a></li>
+      <li><a href="#space">院落空间</a></li>
+      <li><a href="#faq">常见问答</a></li>
+      <li><a href="#join">加入我们</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">社区共享厨房 · 节气食作 · 石臼舂米</span>
+        <h1 id="hero-title">在<em>怡院舂</em>，让一臼米香把邻里重新聚起来</h1>
+        <p class="lead">怡院舂是一个以院落为单位的共享厨房品牌。我们用石臼舂米、以节令配菜，把慢下来的手作过程留在院子里。每一次舂米、下厨与围桌，都是一次关于米、关于节令、关于人的重新认识。</p>
+        <div class="hero-cta">
+          <a href="#program" class="btn">查看本月食作日程</a>
+          <a href="#about" class="btn ghost">了解怡院舂</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>12</b><span>座院落共享厨房</span></div>
+          <div><b>360+</b><span>场节气食作活动</span></div>
+          <div><b>96%</b><span>会员年度续约率</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=1000&q=70" alt="怡院舂院落共享厨房内，参与者在木桌旁一起舂米备料" width="1000" height="850" loading="eager">
+        <figcaption class="hero-tag">院落厨房 · 上午的舂米时刻</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">About Yiyuanchong</span>
+        <h2 id="about-title">怡院舂是什么</h2>
+        <p>怡院舂不是一家餐厅，也不是一间教室。它更像一座被重新使用的院子：白天是备菜与舂米的作坊，周末是邻里共餐的餐桌，闲时是孩子认识谷物的角落。我们把“舂”这个古老动作保留下来，作为品牌最核心的手作语言。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">臼</div>
+          <h3>以舂为名的慢食</h3>
+          <p>石臼与木杵是怡院舂最常用的工具。糙米在反复舂捣中脱壳、留香，米粒的粗细由人掌握。比起追求效率，我们更在意一臼米从谷到饭的时间感。</p>
+          <span class="tag">石臼舂米</span>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">灶</div>
+          <h3>共享厨房的日常</h3>
+          <p>每座怡院舂院落都配有开放式灶台与长桌。会员可以预约灶位，用当季食材做一顿饭；也可以把家里的拿手菜带来，和同桌的人交换食谱与故事。</p>
+          <span class="tag">社区共享厨房</span>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">节</div>
+          <h3>跟着节气吃饭</h3>
+          <p>怡院舂的菜单由节气决定。立春做春饼，芒种煮青梅，霜降舂新米。我们不设固定菜谱，而是把“此时此地该吃什么”交给物候来回答。</p>
+          <span class="tag">节气食作</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Craft split -->
+  <section id="craft" class="alt" aria-labelledby="craft-title">
+    <div class="wrap split">
+      <div class="split-media">
+        <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=900&q=70" alt="怡院舂食作台上摆放的糙米、石臼与木杵，准备进行舂米" width="900" height="720" loading="lazy">
+      </div>
+      <div>
+        <span class="eyebrow">Craft</span>
+        <h2 id="craft-title">舂米这件小事，为什么值得保留</h2>
+        <p>工业化碾米让米变得均匀，也让米失去了个性。怡院舂坚持小批量石臼舂米，是因为舂的过程能被看见、被听见、被闻到。米香在木杵落下的节奏里慢慢散开，那是任何包装袋都封不住的气味。</p>
+        <ul class="split-list">
+          <li>糙米提前浸泡，按当季湿度调整时间，舂出的米粒更完整。</li>
+          <li>轻舂脱壳、重舂留香，每一臼都按米种调整力度与次数。</li>
+          <li>舂好的米当天入锅，搭配院子自种的时蔬与发酵小菜。</li>
+          <li>舂米剩下的米糠不丢弃，做成米糠皂与院落堆肥。</li>
+        </ul>
+        <div class="react-row">
+          <button class="mini like" data-like aria-pressed="false">♡ <span>喜欢这篇</span> <b data-count>128</b></button>
+          <button class="mini" data-save aria-pressed="false">☆ 收藏食作笔记</button>
+          <button class="mini" data-copy>⧉ 复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program / filter -->
+  <section id="program" aria-labelledby="program-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Seasonal Program</span>
+        <h2 id="program-title">怡院舂的节气食作日程</h2>
+        <p>每个节气，怡院舂都会安排一场与米、与当季物产相关的食作活动。你可以按类型筛选，也可以直接搜索关键词，找到适合自己参与的那一场。</p>
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="progSearch" placeholder="搜索活动，如：舂米、米食、冬至" aria-label="搜索节气食作活动">
+      </div>
+      <div class="filter-bar" role="group" aria-label="活动类型筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="舂米" aria-pressed="false">舂米体验</button>
+        <button class="chip" data-filter="米食" aria-pressed="false">米食手作</button>
+        <button class="chip" data-filter="共餐" aria-pressed="false">院落共餐</button>
+        <button class="chip" data-filter="发酵" aria-pressed="false">发酵与保存</button>
+      </div>
+
+      <div class="grid g3" id="progGrid">
+        <article class="event" data-tags="舂米 米食">
+          <img src="https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=700&q=70" alt="怡院舂舂米体验活动中，参与者用木杵在石臼中舂糙米" width="700" height="440" loading="lazy">
+          <div class="event-body">
+            <h3>大雪 · 新米第一臼</h3>
+            <p>从泡米到脱壳，完整走一遍石臼舂米流程，亲手把糙米舂成当天要下锅的白米。</p>
+            <div class="event-meta"><span>12月7日 · 上午</span><span>舂米体验</span></div>
+          </div>
+        </article>
+        <article class="event" data-tags="米食 共餐">
+          <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=70" alt="怡院舂长桌上摆放的米食料理与当季蔬菜，供邻里共餐" width="700" height="440" loading="lazy">
+          <div class="event-body">
+            <h3>冬至 · 一锅米的团圆饭</h3>
+            <p>一起包米粿、煮咸粥，用一桌米食把院子坐满。每人带一道家常菜即可入席。</p>
+            <div class="event-meta"><span>12月21日 · 午宴</span><span>院落共餐</span></div>
+          </div>
+        </article>
+        <article class="event" data-tags="发酵">
+          <img src="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?auto=format&fit=crop&w=700&q=70" alt="怡院舂发酵工坊里排列整齐的玻璃罐与米糠腌菜" width="700" height="440" loading="lazy">
+          <div class="event-body">
+            <h3>米糠渍与冬藏</h3>
+            <p>用舂米留下的米糠做渍床，把萝卜、白菜埋进时间的味道里，开春再取。</p>
+            <div class="event-meta"><span>12月14日 · 下午</span><span>发酵与保存</span></div>
+          </div>
+        </article>
+        <article class="event" data-tags="米食">
+          <img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?auto=format&fit=crop&w=700&q=70" alt="怡院舂厨房里正在蒸制的米糕，热气从竹笼中升起" width="700" height="440" loading="lazy">
+          <div class="event-body">
+            <h3>米糕的三种脾气</h3>
+            <p>同一袋米，磨浆、发酵、蒸制方式不同，会得到完全不同的口感。一次做三种。</p>
+            <div class="event-meta"><span>12月28日 · 下午</span><span>米食手作</span></div>
+          </div>
+        </article>
+        <article class="event" data-tags="舂米 共餐">
+          <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=700&q=70" alt="怡院舂灶台前，邻里一起准备舂米后的当季食材" width="700" height="440" loading="lazy">
+          <div class="event-body">
+            <h3>小寒 · 灶边慢煮</h3>
+            <p>舂一臼软米，围灶慢煮成粥。配料只取院子里当季的根茎与腌渍物。</p>
+            <div class="event-meta"><span>1月5日 · 傍晚</span><span>院落共餐</span></div>
+          </div>
+        </article>
+        <article class="event" data-tags="发酵 米食">
+          <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=700&q=70" alt="怡院舂发酵台面上的米酒坛与木勺，准备做米酿" width="700" height="440" loading="lazy">
+          <div class="event-body">
+            <h3>米酿与酒糟小食</h3>
+            <p>从蒸米、拌曲到控温，教你把一坛米酿安稳过冬，再顺手做几样酒糟小食。</p>
+            <div class="event-meta"><span>1月11日 · 下午</span><span>发酵与保存</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有找到匹配的活动，试试其他关键词，或选择“全部”。</p>
+    </div>
+  </section>
+
+  <!-- Space -->
+  <section id="space" class="alt" aria-labelledby="space-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Space</span>
+        <h2 id="space-title">院落空间：灶台、长桌与一块小晒场</h2>
+        <p>怡院舂的每一座院子都遵循相似的空间逻辑：进门是晒场，侧边是灶台，中间是长桌。空间不追求精致，但足够耐用，能让舂米的声音、饭菜的热气与人的谈笑同时存在。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <h3>晒场与谷物角</h3>
+          <p>院子第一进保留了一块开阔的晒场。晴日晒米、晒菜干、晒被单，雨天则成为孩子翻谷物的游戏角。晒场边上设有谷物陈列柜，常备糙米、糯米、黑米与杂粮，供会员随时辨认与取用。</p>
+        </article>
+        <article class="card">
+          <h3>共享灶台</h3>
+          <p>六眼灶台环绕成半开放的工作岛，中间可站下八到十人同时备菜。怡院舂提供基础刀工台、石臼、蒸笼与常用调味，剩下的交给当季食材和你的手感。</p>
+        </article>
+        <article class="card">
+          <h3>长桌与食话</h3>
+          <p>一张四米长的实木桌是院子的中心。每次食作活动结束后，大家会在长桌落座，分享当天的成品与一则关于食物的旧事。长桌也是怡院舂月度食话会的固定场地。</p>
+        </article>
+        <article class="card">
+          <h3>米糠工坊</h3>
+          <p>舂米留下的米糠在这里被重新利用：做成清洁用的米糠皂、堆成院子的堆肥，或是成为腌渍床的一部分。我们希望一臼米真正实现“从谷到糠”都不浪费。</p>
+        </article>
+      </div>
+      <div class="strip" style="margin-top:clamp(1.4rem,3vw,2.2rem)">
+        <div><b>8年</b><span>院落厨房运营</span></div>
+        <div><b>2400+</b><span>位长期会员</span></div>
+        <div><b>18吨</b><span>年度石臼舂米量</span></div>
+        <div><b>40+</b><span>合作小农与米坊</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section aria-label="院主语录">
+    <div class="wrap">
+      <div class="quote">
+        <p>“舂米是一个会让人安静下来的动作。木杵落下去，米粒翻个身，时间就有了刻度。怡院舂想做的，不过是把这份刻度还给每天吃饭的人。”</p>
+        <cite>—— 怡院舂发起人 · 院记</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head" style="margin-inline:auto;text-align:center">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">关于怡院舂的常见问题</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button aria-expanded="false">第一次去怡院舂，需要准备什么？<span></span></button>
+          <div class="faq-panel"><p>只需穿便于活动的衣物。围裙、石臼、木杵与基础食材由院落提供。如果参加共餐场次，建议自带一道家常菜或一份当季食材，与人分享。首次到访可提前十分钟到，先逛逛晒场。</p></div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">舂米体验对体力要求高吗？<span></span></button>
+          <div class="faq-panel"><p>怡院舂的石臼按小批量设计，单次舂米约十分钟，力度可自行调整。儿童与长者也能参与轻舂环节。活动会安排轮换，不必担心体力负担。</p></div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">会员可以单独预约灶台吗？<span></span></button>
+          <div class="faq-panel"><p>可以。会员每周有固定次数的灶台预约额度，可带上两三位朋友自行做饭。院落会提供基础调味与当季食材清单，特殊食材可提前一日申请代备。</p></div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">怡院舂的米从哪里来？<span></span></button>
+          <div class="faq-panel"><p>怡院舂与周边四十余位小农和米坊长期合作，优先选用当季新米与地方老品种。每批米都会标注产地、品种与收获时间，在院落谷物角可查看完整信息。</p></div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">孩子可以一起参加节气食作吗？<span></span></button>
+          <div class="faq-panel"><p>欢迎。舂米、磨浆、包米粿等环节都适合六岁以上孩子在成人陪同下参与。院落设有低矮工作台与安全工具，活动也会安排专门的谷物认知环节。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join -->
+  <section id="join" class="alt" aria-labelledby="join-title">
+    <div class="wrap split rev">
+      <div class="split-media">
+        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=70" alt="怡院舂院落里，会员围坐在长桌旁交流食谱与食作心得" width="900" height="720" loading="lazy">
+      </div>
+      <div>
+        <span class="eyebrow">Join</span>
+        <h2 id="join-title">预约一次探院，或直接成为院友</h2>
+        <p>怡院舂每座院子每周设有固定的探院时段。你可以先来舂一臼米、吃一顿饭，再决定是否加入。院友享有灶台预约、节气活动优先报名与谷物角取用等权益。</p>
+        <form class="form-grid" style="margin-top:1.4rem" id="joinForm">
+          <div>
+            <label for="name">称呼</label>
+            <input id="name" name="name" type="text" placeholder="怎么称呼你" required>
+          </div>
+          <div>
+            <label for="phone">联系方式</label>
+            <input id="phone" name="phone" type="tel" placeholder="手机或微信" required>
+          </div>
+          <div class="full">
+            <label for="intent">你想了解</label>
+            <select id="intent" name="intent">
+              <option>预约探院</option>
+              <option>节气食作活动</option>
+              <option>院友会员权益</option>
+              <option>团体共餐包场</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="msg">留言</label>
+            <textarea id="msg" name="msg" rows="3" placeholder="告诉我们你感兴趣的场次或想吃的米食"></textarea>
+          </div>
+          <div class="full">
+            <button type="submit" class="btn accent">提交预约意向</button>
+            <p class="note">提交后院落管家会在一个工作日内与你联系。信息仅用于预约沟通。</p>
+          </div>
+        </form>
+        <div class="react-row">
+          <button class="mini" data-share>↗ 分享给朋友</button>
+          <button class="mini" data-report>⚑ 反馈建议</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>怡院舂</h3>
+        <p>以院落共享厨房为载体的慢食品牌，专注石臼舂米、节气食作与社区共餐，让米香重新回到日常。</p>
+      </div>
+      <div>
+        <h3>院落</h3>
+        <ul>
+          <li><a href="#about">关于怡院舂</a></li>
+          <li><a href="#craft">舂米食作</a></li>
+          <li><a href="#space">院落空间</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与</h3>
+        <ul>
+          <li><a href="#program">节气食作日程</a></li>
+          <li><a href="#join">预约探院</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li><a href="mailto:hello@yiyuanchong.example">hello@yiyuanchong.example</a></li>
+          <li><a href="#join">团体共餐咨询</a></li>
+          <li>探院时段：周三至周日</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 怡院舂 · 院落共享厨房与节气食作</span>
+      <span>石臼舂米 · 节气食作 · 社区餐桌</span>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalText"></p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"怡院舂",
+  "alternateName":"怡院舂院落共享厨房",
+  "description":"怡院舂是以院落共享厨房为载体的慢食品牌，专注石臼舂米、节气食作与社区共餐。",
+  "url":"https://www.yiyuanchong.example/",
+  "foundingDate":"2018",
+  "email":"hello@yiyuanchong.example",
+  "knowsAbout":["石臼舂米","节气食作","社区共享厨房","院落共餐","米食手作"],
+  "sameAs":["https://www.yiyuanchong.example/"]
+}
+</script>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2400);
+  }
+
+  /* mobile nav */
+  var burger=document.getElementById('burger');
+  var menu=document.getElementById('mobileMenu');
+  burger.addEventListener('click',function(){
+    var open=burger.getAttribute('aria-expanded')==='true';
+    burger.setAttribute('aria-expanded',String(!open));
+    menu.classList.toggle('open',!open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      burger.setAttribute('aria-expanded','false');
+      menu.classList.remove('open');
+    });
+  });
+
+  /* like */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.getAttribute('aria-pressed')==='true';
+      btn.setAttribute('aria-pressed',String(!on));
+      btn.classList.toggle('like',true);
+      var c=btn.querySelector('[data-count]');
+      var n=parseInt(c.textContent,10);
+      c.textContent=on?n-1:n+1;
+      btn.querySelector('span').textContent=on?'喜欢这篇':'已喜欢';
+      showToast(on?'已取消喜欢':'谢谢喜欢，院记已收到');
+    });
+  });
+
+  /* save */
+  document.querySelectorAll('[data-save]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.getAttribute('aria-pressed')==='true';
+      btn.setAttribute('aria-pressed',String(!on));
+      btn.classList.toggle('on',!on);
+      btn.textContent=on?'☆ 收藏食作笔记':'★ 已收藏笔记';
+      showToast(on?'已取消收藏':'已收藏到你的食作笔记');
+    });
+  });
+
+  /* copy link */
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var url=window.location.href;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){showToast('页面链接已复制');},function(){showToast('复制失败，请手动复制地址栏链接');});
+      }else{
+        var t=document.createElement('textarea');
+        t.value=url;document.body.appendChild(t);t.select();
+        try{document.execCommand('copy');showToast('页面链接已复制');}catch(e){showToast('复制失败，请手动复制地址栏链接');}
+        document.body.removeChild(t);
+      }
+    });
+  });
+
+  /* share */
+  document.querySelectorAll('[data-share]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(navigator.share){
+        navigator.share({title:document.title,text:'怡院舂：院落共享厨房与节气食作',url:window.location.href}).catch(function(){});
+      }else{
+        showToast('可复制页面链接后分享给朋友');
+      }
+    });
+  });
+
+  /* report modal */
+  var modal=document.getElementById('modal');
+  var modalTitle=document.getElementById('modalTitle');
+  var modalText=document.getElementById('modalText');
+  function openModal(t,x){
+    modalTitle.textContent=t;modalText.textContent=x;
+    modal.classList.add('open');
+  }
+  document.getElementById('modalClose').addEventListener('click',function(){modal.classList.remove('open');});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')modal.classList.remove('open');});
+  document.querySelectorAll('[data-report]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      openModal('反馈已收到','感谢你对怡院舂的关注。你的建议会转交给院落管家，我们会在一个工作日内查看并回复。');
+    });
+  });
+
+  /* faq */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn=item.querySelector('button');
+    var panel=item.querySelector('.faq-panel');
+    btn.addEventListener('click',function(){
+      var open=btn.getAttribute('aria-expanded')==='true';
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        other.querySelector('button').setAttribute('aria-expanded','false');
+        other.classList.remove('open');
+        other.querySelector('.faq-panel').style.maxHeight=null;
+      });
+      if(!open){
+        btn.setAttribute('aria-expanded','true');
+        item.classList.add('open');
+        panel.style.maxHeight=panel.scrollHeight+'px';
+      }
+    });
+  });
+
+  /* program filter + search */
+  var chips=document.querySelectorAll('.chip');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#progGrid .event'));
+  var search=document.getElementById('progSearch');
+  var emptyNote=document.getElementById('emptyNote');
+  var activeFilter='all';
+  function applyFilter(){
+    var q=(search.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var tags=card.getAttribute('data-tags')||'';
+      var text=card.textContent.toLowerCase();
+      var matchType=activeFilter==='all'||tags.indexOf(activeFilter)>-1;
+      var matchText=!q||text.indexOf(q)>-1||tags.toLowerCase().indexOf(q)>-1;
+      var ok=matchType&&matchText;
+      card.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    emptyNote.style.display=shown?'none':'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      activeFilter=chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  search.addEventListener('input',applyFilter);
+
+  /* join form */
+  document.getElementById('joinForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('name').value.trim();
+    if(!name){showToast('请填写称呼');return;}
+    showToast('预约意向已提交，院落管家会尽快联系你');
+    this.reset();
+  });
+
+  /* back to top */
+  var topBtn=document.getElementById('topBtn');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>520){topBtn.classList.add('show');}else{topBtn.classList.remove('show');}
+  },{passive:true});
+  topBtn.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
